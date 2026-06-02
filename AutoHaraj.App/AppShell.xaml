@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="clr-namespace:AutoHaraj.App.Pages"
+       x:Class="AutoHaraj.App.AppShell"
+       Shell.FlyoutBehavior="Flyout"
+       Shell.NavBarIsVisible="False"
+       Shell.BackgroundColor="{StaticResource Primary}"
+       Shell.ForegroundColor="White"
+       Shell.TitleColor="White"
+       FlyoutBackgroundColor="{StaticResource Surface}"
+       FlyoutWidth="280">
+
+    <!-- ===== Flyout Header (yan menü üst kısmı) ===== -->
+    <Shell.FlyoutHeader>
+        <Grid HeightRequest="180" BackgroundColor="{StaticResource Primary}">
+            <VerticalStackLayout VerticalOptions="Center" Padding="20" Spacing="4">
+                <Label Text="🚗  AutoHaraj"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="White" />
+                <Label Text="Araç İlan Pazaryeri"
+                       FontSize="13"
+                       TextColor="#CBD5E1" />
+                <Label x:Name="UserLabel"
+                       Text="Hoş geldin"
+                       FontSize="12"
+                       TextColor="#94A3B8"
+                       Margin="0,12,0,0" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- ===== Ana sayfalar (FlyoutItem her sayfa için bir menü öğesi oluşturur) ===== -->
+    <FlyoutItem Title="İlanlar"
+            Icon="🏠"
+            Route="listings">
+        <ShellContent ContentTemplate="{DataTemplate pages:ListingsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="İlan Ekle"
+            Icon="➕"
+            Route="addlisting">
+        <ShellContent ContentTemplate="{DataTemplate pages:AddEditListingPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="İlanlarım"
+            Icon="📋"
+            Route="mylistings">
+        <ShellContent ContentTemplate="{DataTemplate pages:MyListingsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Şifre Değiştir"
+            Icon="🔒"
+            Route="changepassword">
+        <ShellContent ContentTemplate="{DataTemplate pages:ChangePasswordPage}" />
+    </FlyoutItem>
+
+    <!-- Buraya gelecekte yeni sayfalar eklenecek: İlan Ekle, İlanlarım, vb. -->
+
+    <!-- ===== Flyout Footer (Çıkış düğmesi) ===== -->
+    <Shell.FlyoutFooter>
+        <Grid HeightRequest="60" BackgroundColor="{StaticResource SurfaceAlt}">
+            <Button Text="🚪  Çıkış Yap"
+                    Clicked="OnLogoutClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource Danger}"
+                    FontAttributes="Bold"
+                    FontSize="15" />
+        </Grid>
+    </Shell.FlyoutFooter>
+
+</Shell>

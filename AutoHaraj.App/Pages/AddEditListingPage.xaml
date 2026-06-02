@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AutoHaraj.App.Pages.AddEditListingPage"
+             Title="İlan Ekle"
+             BackgroundColor="{StaticResource Background}">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,*">
+
+            <Border Grid.Row="0"
+                    BackgroundColor="{StaticResource Primary}"
+                    StrokeThickness="0"
+                    Padding="8,40,90,16">
+
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+
+                    <Button Grid.Column="0"
+                            Text="☰"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            BackgroundColor="Transparent"
+                            TextColor="White"
+                            BorderColor="Transparent"
+                            WidthRequest="44"
+                            HeightRequest="44"
+                            Padding="0"
+                            Clicked="OnHamburgerClicked" />
+
+                    <HorizontalStackLayout Grid.Column="1"
+                                           Spacing="8"
+                                           VerticalOptions="Center">
+                        <Label x:Name="HeaderIcon"
+                               Text="➕"
+                               FontSize="22"
+                               VerticalOptions="Center" />
+                        <Label x:Name="HeaderTitle"
+                               Text="İlan Ekle"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1"
+                  Padding="20,24"
+                  ColumnSpacing="24"
+                  RowSpacing="0"
+                  MaximumWidthRequest="1100"
+                  HorizontalOptions="Center">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="320" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <VerticalStackLayout Grid.Column="0"
+                                     Spacing="12"
+                                     VerticalOptions="Start">
+
+                    <Label Text="📷 Görsel (opsiyonel)"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextSecondary}" />
+
+                    <Border BackgroundColor="{StaticResource SurfaceAlt}"
+                            StrokeThickness="1"
+                            Stroke="{StaticResource Border}"
+                            HeightRequest="320">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14" />
+                        </Border.StrokeShape>
+
+                        <Grid>
+                            <VerticalStackLayout x:Name="NoImageHint"
+                                                 VerticalOptions="Center"
+                                                 HorizontalOptions="Center"
+                                                 Spacing="8">
+                                <Label Text="🖼️"
+                                       FontSize="64"
+                                       HorizontalOptions="Center" />
+                                <Label Text="Görsel seçilmedi"
+                                       Style="{StaticResource Caption}"
+                                       FontSize="13"
+                                       HorizontalOptions="Center" />
+                                <Label Text="Aşağıdan ekleyebilirsiniz"
+                                       Style="{StaticResource Caption}"
+                                       FontSize="11"
+                                       TextColor="{StaticResource TextMuted}"
+                                       HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+
+                            <Image x:Name="ImagePreview"
+                                   Aspect="AspectFill"
+                                   IsVisible="False" />
+                        </Grid>
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button Grid.Column="0"
+                                Text="📷 Cihazdan Seç"
+                                Style="{StaticResource SecondaryButton}"
+                                HeightRequest="44"
+                                FontSize="12"
+                                Clicked="OnPickImageClicked" />
+
+                        <Button Grid.Column="1"
+                                Text="🔗 URL Yapıştır"
+                                Style="{StaticResource SecondaryButton}"
+                                HeightRequest="44"
+                                FontSize="12"
+                                Clicked="OnPasteUrlClicked" />
+                    </Grid>
+
+                    <Button x:Name="RemoveImageButton"
+                            Text="🗑 Görseli Kaldır"
+                            BackgroundColor="Transparent"
+                            TextColor="{StaticResource Danger}"
+                            BorderColor="{StaticResource Danger}"
+                            BorderWidth="1"
+                            HeightRequest="40"
+                            FontSize="12"
+                            IsVisible="False"
+                            Clicked="OnRemoveImageClicked" />
+
+                    <Entry x:Name="ImageUrlEntry"
+                           IsVisible="False" />
+
+                    <Border Style="{StaticResource Card}"
+                            BackgroundColor="{StaticResource SurfaceAlt}"
+                            Padding="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="💡 İpucu"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}" />
+                            <Label Text="Net ve aydınlık görseller daha çok ilgi çeker."
+                                   FontSize="11"
+                                   TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1"
+                                     Spacing="14">
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Kategori *"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextSecondary}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Picker x:Name="CategoryPicker"
+                                        Title="Seçin"
+                                        FontSize="14"
+                                        TextColor="Black"
+                                        TitleColor="#94A3B8"
+                                        BackgroundColor="Transparent"
+                                        VerticalOptions="Center"
+                                        VerticalTextAlignment="Center"
+                                        SelectedIndexChanged="OnCategoryChanged" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Marka *"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextSecondary}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Picker x:Name="BrandPicker"
+                                        Title="Önce kategori"
+                                        FontSize="14"
+                                        TextColor="Black"
+                                        TitleColor="#94A3B8"
+                                        BackgroundColor="Transparent"
+                                        VerticalOptions="Center"
+                                        VerticalTextAlignment="Center" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Başlık *"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextSecondary}" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry x:Name="TitleEntry"
+                                   Placeholder="Örn: 2018 Toyota Corolla Hatchback"
+                                   MaxLength="100" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Açıklama *"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextSecondary}" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Editor x:Name="DescriptionEditor"
+                                    Placeholder="Detaylı açıklama yazın..."
+                                    AutoSize="TextChanges"
+                                    MaxLength="1500"
+                                    HeightRequest="100" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Fiyat (₺) *"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextSecondary}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry x:Name="PriceEntry"
+                                       Placeholder="450000"
+                                       Keyboard="Numeric"
+                                       TextChanged="OnPriceChanged" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Üretim Yılı *"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextSecondary}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <DatePicker x:Name="YearPicker"
+                                            Format="yyyy" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Kilometre"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextSecondary}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry x:Name="MileageEntry"
+                                       Placeholder="95000"
+                                       Keyboard="Numeric" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Renk"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextSecondary}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry x:Name="ColorEntry"
+                                       Placeholder="Beyaz"
+                                       MaxLength="30" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Yakıt Türü"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextSecondary}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Picker x:Name="FuelTypePicker"
+                                        Title="Seçin"
+                                        FontSize="14"
+                                        TextColor="Black"
+                                        TitleColor="#94A3B8"
+                                        BackgroundColor="Transparent"
+                                        VerticalOptions="Center"
+                                        VerticalTextAlignment="Center">
+                                    <Picker.Items>
+                                        <x:String>Benzin</x:String>
+                                        <x:String>Dizel</x:String>
+                                        <x:String>LPG</x:String>
+                                        <x:String>Hibrit</x:String>
+                                        <x:String>Elektrik</x:String>
+                                    </Picker.Items>
+                                </Picker>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Vites Tipi"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextSecondary}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Picker x:Name="TransmissionPicker"
+                                        Title="Seçin"
+                                        FontSize="14"
+                                        TextColor="Black"
+                                        TitleColor="#94A3B8"
+                                        BackgroundColor="Transparent"
+                                        VerticalOptions="Center"
+                                        VerticalTextAlignment="Center">
+                                    <Picker.Items>
+                                        <x:String>Manuel</x:String>
+                                        <x:String>Otomatik</x:String>
+                                        <x:String>Yarı Otomatik</x:String>
+                                    </Picker.Items>
+                                </Picker>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Şehir *"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextSecondary}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry x:Name="CityEntry"
+                                       Placeholder="Isparta"
+                                       MaxLength="60" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="İletişim Telefonu *"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextSecondary}" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry x:Name="ContactPhoneEntry"
+                                       Placeholder="+90 5XX XXX XXXX"
+                                       Keyboard="Telephone"
+                                       MaxLength="20" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Border x:Name="PriceBreakdownCard"
+                            Style="{StaticResource Card}"
+                            BackgroundColor="#FFF8E1"
+                            Stroke="#FFD54F"
+                            StrokeThickness="1"
+                            Padding="16"
+                            IsVisible="False">
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                <Label Text="💰"
+                                       FontSize="20"
+                                       VerticalOptions="Center" />
+                                <Label Text="Fiyat Detayları"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+
+                            <BoxView Style="{StaticResource Divider}" />
+
+                            <Grid ColumnDefinitions="*,Auto" RowSpacing="6">
+                                <Label Grid.Column="0"
+                                       Text="Net Fiyat (KDV hariç)"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TextSecondary}" />
+                                <Label Grid.Column="1"
+                                       x:Name="NetPriceLabel"
+                                       FontSize="13"
+                                       FontAttributes="Bold" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0"
+                                       Text="KDV (%20)"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TextSecondary}" />
+                                <Label Grid.Column="1"
+                                       x:Name="KdvLabel"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Accent}" />
+                            </Grid>
+
+                            <Grid x:Name="OtvRow"
+                                  ColumnDefinitions="*,Auto"
+                                  IsVisible="False">
+                                <Label Grid.Column="0"
+                                       Text="ÖTV (%10 — Otomobil)"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TextSecondary}" />
+                                <Label Grid.Column="1"
+                                       x:Name="OtvLabel"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Danger}" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0"
+                                       Text="İlan Ücreti (sabit)"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TextSecondary}" />
+                                <Label Grid.Column="1"
+                                       x:Name="ListingFeeLabel"
+                                       FontSize="13"
+                                       FontAttributes="Bold" />
+                            </Grid>
+
+                            <BoxView Style="{StaticResource Divider}" />
+
+                            <Grid ColumnDefinitions="*,Auto"
+                                  BackgroundColor="#E8F5E9"
+                                  Padding="10,8">
+                                <Label Grid.Column="0"
+                                       Text="✅ Satıcı Eline Geçen"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Success}"
+                                       VerticalOptions="Center" />
+                                <Label Grid.Column="1"
+                                       x:Name="SellerReceivesLabel"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Success}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0"
+                                       Text="🛒 Alıcının Ödediği Toplam"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TextSecondary}"
+                                       VerticalOptions="Center" />
+                                <Label Grid.Column="1"
+                                       x:Name="BuyerPaysLabel"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       VerticalOptions="Center" />
+                            </Grid>
+
+                            <Label Text="ℹ️ Hesaplamalar Türkiye vergi mevzuatına göredir ve tahmindir."
+                                   FontSize="10"
+                                   TextColor="{StaticResource TextMuted}"
+                                   Margin="0,6,0,0" />
+
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Style="{StaticResource Card}"
+                            BackgroundColor="{StaticResource SurfaceAlt}"
+                            Padding="14">
+                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                            <CheckBox x:Name="NegotiableCheckBox" />
+                            <VerticalStackLayout VerticalOptions="Center">
+                                <Label Text="Fiyat pazarlık edilebilir"
+                                       FontSize="14"
+                                       FontAttributes="Bold" />
+                                <Label Text="Alıcılar fiyat üzerinde pazarlık yapabilir"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <Label x:Name="ErrorLabel"
+                           Style="{StaticResource ErrorLabel}"
+                           IsVisible="False" />
+
+                    <ActivityIndicator x:Name="LoadingIndicator"
+                                       IsRunning="False"
+                                       IsVisible="False"
+                                       HorizontalOptions="Center" />
+
+                    <Button x:Name="SaveButton"
+                            Text="🚀  İlanı Yayımla"
+                            Style="{StaticResource AccentButton}"
+                            HeightRequest="52"
+                            FontSize="16"
+                            Clicked="OnSaveClicked"
+                            Margin="0,12,0,0" />
+
+                    <Button Text="İptal"
+                            Style="{StaticResource SecondaryButton}"
+                            Clicked="OnCancelClicked" />
+
+                    <BoxView HeightRequest="20" Color="Transparent" />
+
+                </VerticalStackLayout>
+
+            </Grid>
+        </Grid>
+    </ScrollView>
+</ContentPage>

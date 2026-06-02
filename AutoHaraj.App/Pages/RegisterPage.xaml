@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AutoHaraj.App.Pages.RegisterPage"
+             Title="Hesap Oluştur"
+             BackgroundColor="{StaticResource Background}">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,*">
+
+            <!-- ============== HERO HEADER ============== -->
+            <Border Grid.Row="0"
+                    BackgroundColor="{StaticResource Primary}"
+                    StrokeThickness="0"
+                    Padding="24,40,24,30">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="0,0,32,32" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                    <Label Text="👤"
+                           FontSize="48"
+                           HorizontalOptions="Center" />
+                    <Label Text="Yeni Hesap"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center" />
+                    <Label Text="Aramıza katıl, ilanlarını yayımla"
+                           FontSize="14"
+                           TextColor="#CBD5E1"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ============== REGISTER FORM ============== -->
+            <VerticalStackLayout Grid.Row="1"
+                                 Padding="24,24"
+                                 Spacing="14">
+
+                <!-- Kullanıcı Adı -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Kullanıcı Adı"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextSecondary}" />
+                    <Border Style="{StaticResource InputBorder}">
+                        <Entry x:Name="UsernameEntry"
+                               Placeholder="En az 3 karakter" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- E-posta -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="E-posta"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextSecondary}" />
+                    <Border Style="{StaticResource InputBorder}">
+                        <Entry x:Name="EmailEntry"
+                               Placeholder="ornek@email.com"
+                               Keyboard="Email" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Telefon (opsiyonel) -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Telefon (opsiyonel)"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextSecondary}" />
+                    <Border Style="{StaticResource InputBorder}">
+                        <Entry x:Name="PhoneEntry"
+                               Placeholder="+90 5XX XXX XXXX"
+                               Keyboard="Telephone" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Şifre -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Şifre"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextSecondary}" />
+                    <Border Style="{StaticResource InputBorder}">
+                        <Entry x:Name="PasswordEntry"
+                               Placeholder="En az 6 karakter"
+                               IsPassword="True" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Şifre tekrar -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Şifre Tekrar"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextSecondary}" />
+                    <Border Style="{StaticResource InputBorder}">
+                        <Entry x:Name="PasswordConfirmEntry"
+                               Placeholder="Şifrenizi tekrar girin"
+                               IsPassword="True" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Hata mesajı -->
+                <Label x:Name="ErrorLabel"
+                       Style="{StaticResource ErrorLabel}"
+                       IsVisible="False" />
+
+                <!-- Loading -->
+                <ActivityIndicator x:Name="LoadingIndicator"
+                                   IsRunning="False"
+                                   IsVisible="False"
+                                   HorizontalOptions="Center" />
+
+                <!-- Kayıt Ol düğmesi -->
+                <Button Text="Hesap Oluştur"
+                        Style="{StaticResource AccentButton}"
+                        Clicked="OnRegisterClicked"
+                        Margin="0,8,0,0" />
+
+                <!-- Geri dön düğmesi -->
+                <Button Text="← Giriş Sayfasına Dön"
+                        Style="{StaticResource SecondaryButton}"
+                        Clicked="OnBackClicked" />
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ============================================================
+         AutoHaraj — Modern Renk Paleti
+         Lacivert (güven) + Turuncu (eylem / CTA) üzerine kurulu
+         ============================================================ -->
+
+    <!-- Marka renkleri -->
+    <Color x:Key="Primary">#1E3A5F</Color>
+    <Color x:Key="PrimaryDark">#0F2440</Color>
+    <Color x:Key="PrimaryLight">#3A5A85</Color>
+    <Color x:Key="Accent">#FF6B35</Color>
+    <Color x:Key="AccentDark">#E55525</Color>
+
+    <!-- Anlamsal renkler -->
+    <Color x:Key="Success">#10B981</Color>
+    <Color x:Key="Warning">#F59E0B</Color>
+    <Color x:Key="Danger">#EF4444</Color>
+    <Color x:Key="Info">#3B82F6</Color>
+
+    <!-- Yüzeyler -->
+    <Color x:Key="Background">#F8FAFC</Color>
+    <Color x:Key="Surface">#FFFFFF</Color>
+    <Color x:Key="SurfaceAlt">#F1F5F9</Color>
+    <Color x:Key="Border">#E2E8F0</Color>
+
+    <!-- Yazı renkleri -->
+    <Color x:Key="TextPrimary">#0F172A</Color>
+    <Color x:Key="TextSecondary">#475569</Color>
+    <Color x:Key="TextMuted">#94A3B8</Color>
+    <Color x:Key="TextOnPrimary">#FFFFFF</Color>
+
+    <!-- Brush'lar (Color'a alternatif kullanım) -->
+    <SolidColorBrush x:Key="PrimaryBrush"        Color="{StaticResource Primary}" />
+    <SolidColorBrush x:Key="AccentBrush"         Color="{StaticResource Accent}" />
+    <SolidColorBrush x:Key="BackgroundBrush"     Color="{StaticResource Background}" />
+    <SolidColorBrush x:Key="SurfaceBrush"        Color="{StaticResource Surface}" />
+    <SolidColorBrush x:Key="BorderBrush"         Color="{StaticResource Border}" />
+    <SolidColorBrush x:Key="TextPrimaryBrush"    Color="{StaticResource TextPrimary}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush"  Color="{StaticResource TextSecondary}" />
+
+</ResourceDictionary>

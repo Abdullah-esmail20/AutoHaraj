@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AutoHaraj.Api/AutoHaraj.Api.csproj" />
+  <Project Path="AutoHaraj.App/AutoHaraj.App.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>
