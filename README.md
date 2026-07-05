@@ -9,29 +9,24 @@
 
 ---
 
-## 📋 Proje Hakkında
+## 📋 AutoHaraj — Kısa Tanıtım
 
-**AutoHaraj**, ikinci el araç alım-satım sürecini dijital ortama taşıyan kapsamlı bir pazaryeri uygulamasıdır. Üç ana kategoride (Otomobil, Motosiklet, Bisiklet) ilan oluşturma, filtreleme, detay görüntüleme ve iletişim kurma özellikleri sunar.
+**Pitch**: AutoHaraj yerel otomobil alım‑satımını kolaylaştıran bir ilan arayüzüdür; kullanıcılar hızlıca araç arayabilir, filtreleyebilir ve yeni ilan ekleyebilir.
 
 Proje, **Isparta Uygulamalı Bilimler Üniversitesi** Bilgisayar Mühendisliği Bölümü **Programlama-II** dersi kapsamında geliştirilmiştir.
 
 ---
 
-## 🛠️ Kullanılan Teknolojiler
+## 🛠️  My Role
 
-### Backend
-- ASP.NET Core 9.0 (Minimal API)
-- Entity Framework Core (Code-First)
-- MS SQL Server LocalDB
-- JWT (JSON Web Token) — HMAC SHA-256
-- PBKDF2 password hashing (100,000 iterations)
-- Swagger / OpenAPI 3.0
+Benim Rolüm: Projeyi tek başıma geliştirdim. UI tasarımı, bileşen implementasyonu, frontend mantığı, API entegrasyonu için gerekli servis çağrıları ve deploy işlemlerinin tamamı tarafımdan yapıldı.
 
-### Frontend
-- .NET MAUI (Multi-platform App UI)
-- XAML
-- Shell Navigation
-- CollectionView, Picker, DatePicker, SearchBar
+### Öne Çıkan Özellikler
+- İlan Listeleme hızlı filtreleme ve sıralama ile.
+- İlan Detay Sayfası resim galerisi ve açıklamalar.
+- İlan Ekleme Formu resim yükleme ve form doğrulama.
+- Arama ve Filtreleme model, yıl, fiyat gibi kriterlerle.
+- Responsive Tasarım mobile, tablet ve desktop uyumlu.
 
 ### Mimari
 - Layered Architecture (Domain / Data / Services / Endpoints / DTOs)
@@ -40,14 +35,14 @@ Proje, **Isparta Uygulamalı Bilimler Üniversitesi** Bilgisayar Mühendisliği 
 
 ---
 
-## ✨ Özellikler
+## ✨ Teknoloji Yığını
 
 ### 🔐 Güvenlik
-- JWT tabanlı kimlik doğrulama (12 saat geçerli token)
-- PBKDF2 ile parola özetleme (one-way hashing)
-- Ownership-based authorization
-- 404 Not Found yerine 403 Forbidden ile information disclosure prevention
-
+| **Katman** | **Teknolojiler** |
+| **Frontend** | .NET MAUI veya React (kullandığınız çerçeveyi buraya yazın) |
+| **API Entegrasyonu** | REST API çağrıları; JWT tabanlı auth (varsa) |
+| **Veri** | Mock veri veya bağlı backend |
+| **Araçlar** | Docker; Git; VS Code/Visual Studio |
 ### 📋 İlan Yönetimi
 - Tam CRUD desteği (Create, Read, Update, Delete)
 - Satıldı işaretleme (PATCH)
@@ -72,11 +67,7 @@ Proje, **Isparta Uygulamalı Bilimler Üniversitesi** Bilgisayar Mühendisliği 
 
 ## 🚀 Kurulum ve Çalıştırma
 
-### Gereksinimler
-- Visual Studio 2022 (17.8+)
-- .NET 9.0 SDK
-- MS SQL Server LocalDB
-- .NET MAUI workload (`dotnet workload install maui`)
+Gereksinimler: .NET SDK veya Node.js sürümü (kullandığınız stack'e göre belirtin).
 
 ### Adımlar
 
@@ -86,23 +77,25 @@ git clone https://github.com/KULLANICI-ADIN/AutoHaraj.git
 cd AutoHaraj
 ```
 
-**2. Veritabanını oluşturun:**
-```bash
-cd AutoHaraj.Api
-dotnet ef database update
-```
-
-**3. Backend'i çalıştırın:**
-```bash
-dotnet run --project AutoHaraj.Api
-```
-Backend `https://localhost:7182` adresinde çalışacaktır.
 
 **4. MAUI uygulamasını başlatın:**
 - Visual Studio'da `AutoHaraj.App` projesini Startup olarak seçin
 - Hedef olarak Windows Machine seçin → F5
 
 ---
+# Depoyu klonla
+git clone https://github.com/Abdullah-esmail20/AutoHaraj.git
+cd AutoHaraj
+
+# Frontend için örnek komutlar
+# .NET MAUI ise
+dotnet restore
+dotnet build
+dotnet run --project AutoHaraj.App
+
+# React ise
+npm install
+npm run dev
 
 ## 🧪 Test Bilgileri
 
@@ -152,29 +145,7 @@ API toplam **13 endpoint** sunar, 5 mantıksal gruba ayrılmıştır:
 | Brands | 1 | `GET /api/brands` |
 | Root | 1 | `GET /` |
 
-Detaylı dokümantasyon için Swagger UI'a bakınız.
-
----
-
-## 🎯 Karşılanan Ders Gereksinimleri
-
-Proje, Programlama-II dersinin **26 zorunlu gereksinimini** eksiksiz karşılar:
-
-- ✅ .NET MAUI ile çapraz platform uygulama
-- ✅ ASP.NET Core Minimal API
-- ✅ EF Core Code-First + Migrations
-- ✅ MS SQL Server entegrasyonu
-- ✅ JWT tabanlı Login / Logout / ChangePassword
-- ✅ Tam CRUD (4+ veri işlemi)
-- ✅ Filtreli listeleme
-- ✅ Audit bilgileri (CreatedAt, UpdatedAt, ByUser)
-- ✅ CollectionView, Picker, DatePicker, CheckBox
-- ✅ Ekstra kontroller (SearchBar, RefreshView, Editor)
-- ✅ Service Interface + Concrete Class
-- ✅ OOP prensiplerinin tam uygulanması
-- ✅ Validation (client + server)
-- ✅ LINQ aktif kullanımı
-- ✅ C# Naming Conventions
+Detaylı dokümantasyon için Swagger UI'a bakınız
 
 ---
 
@@ -188,5 +159,9 @@ Isparta Uygulamalı Bilimler Üniversitesi
 
 ## 📄 Lisans
 
-Bu proje akademik amaçlarla geliştirilmiştir.  
+Bu proje akademik amaçlarla geliştirilmiştir. 
+İletişim
+Geliştirici: Abdullah
+E‑posta: (isteğe bağlı e‑posta adresi ekleyin)
+GitHub: https://github.com/Abdullah-esmail20/AutoHaraj (github.com in Bing)
 © 2026 — Tüm hakları saklıdır.
